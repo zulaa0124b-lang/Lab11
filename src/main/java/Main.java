@@ -27,8 +27,9 @@ public class Main {
         BST<Integer> myRTree = new BST<>();
         int option;
         int val;
+        int low, high;
         do {
-            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees: ");
+            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees, 5 - Range: ");
             option = scanner.nextInt();
             switch (option) {
                 case 0:
@@ -84,6 +85,14 @@ public class Main {
                     myTree.printTree();
                     System.out.println("\nRecursively built tree:");
                     myRTree.printTree();
+                    break;
+                case 5:
+                    System.out.print("Low value: ");
+                    low = scanner.nextInt();
+                    System.out.print("High value: ");
+                    high = scanner.nextInt();
+                    System.out.println("Values between " + low + " and " + high + ": "
+                            + myTree.getValuesInRange(low, high));
                     break;
             }
         } while (option != 0);

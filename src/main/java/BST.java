@@ -197,5 +197,27 @@ public class BST<T extends Comparable> {
         return doGetValuesInOrder(root,new ArrayList<T>());
     }
     public Integer getHeight() { return calcTreeHeight(root); }
+    private void doGetValuesInRange(Node<T> curr, T low, T high, ArrayList<T> result) {
+        if (curr == null) return;
 
+        int cmpLow = curr.getData().compareTo(low);
+        int cmpHigh = curr.getData().compareTo(high);
+
+        // Left subtree only holds lower values
+        if (cmpLow > 0) doGetValuesInRange(curr.getLeft(), low, high, result);
+
+        //between low and high
+        if (cmpLow > 0 && cmpHigh < 0) result.add(curr.getData());
+
+        // Right subtree only holds values that's higher
+        if (cmpHigh < 0) doGetValuesInRange(curr.getRight(), low, high, result);
+    }
+
+    public ArrayList<T> getValuesInRange(T low, T high) {
+        ArrayList<T> result = new ArrayList<T>();
+        doGetValuesInRange(root, low, high, result);
+        return result;
+    }
 }
+
+
